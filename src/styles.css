@@ -100,13 +100,13 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 .card p{margin:0 0 14px;color:#4A453C;line-height:1.4;font-size:.98rem}
 .card em{display:block;font-style:normal;text-align:right;font-size:.92rem;padding-top:10px;border-top:1px dashed #A9A293}
 
-@media(max-width:1000px){.hero-grid,.about{grid-template-columns:1fr}.about-visual{justify-self:center}.hero-photo{max-width:100%}}
+@media(max-width:1000px){.hero-grid,.about{grid-template-columns:minmax(0,1fr)}.about-visual{justify-self:center}.hero-photo{max-width:100%}}
 @media(max-width:900px){.dots{display:none}.wrap{padding:0 28px}}
-@media(max-width:700px){.name{display:none}.top{padding:12px}.pill a{min-width:0;padding:8px 14px;font-size:.92rem}.skills{grid-template-columns:1fr}.skill{min-height:0}}
+@media(max-width:700px){.name{display:none}.top{padding:12px}.pill a{min-width:0;padding:8px 14px;font-size:.92rem}.skills{grid-template-columns:minmax(0,1fr)}.skill{min-height:0}}
 @media(max-width:560px){section{padding-top:100px}
 .about-visual{height:auto}
 .about-visual .polaroid,.career{position:relative;left:auto;top:auto;max-width:100%}
-.career{margin:-24px 0 0 auto}}
+.career{margin:16px 0 0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Caso de estudio (/home/:slug). Estilos nuevos, no están en la referencia. */
@@ -281,7 +281,7 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 .zoom-focus{position:absolute;max-width:none;pointer-events:none}
 .mockup-zoom figcaption{margin-top:12px;font-size:.875rem;line-height:20px}
 @media(max-width:1100px){.case-shift,.case-cycle{flex-direction:column}.shift-after{flex-basis:auto}.shift-arrow span{transform:rotate(90deg)}.cycle-diagram{align-self:center}}
-@media(max-width:700px){.case-mockup{grid-template-columns:1fr}.tagged>.case-mockup{grid-column:1/-1}.case-shift,.case-cycle{padding:24px}}
+@media(max-width:700px){.case-mockup{grid-template-columns:minmax(0,1fr)}.tagged>.case-mockup{grid-column:1/-1}.case-shift,.case-cycle{padding:24px}.cycle-diagram{max-width:100%;gap:8px 4px}.cycle-diagram li{white-space:normal;padding:12px 10px}.cycle-arrow{font-size:2rem}}
 @media(max-width:1100px){.case-list .tagged.has-figure{grid-template-columns:36px minmax(0,1fr)}.tagged.has-figure>.case-figure{grid-column:2;grid-row:auto;margin-top:12px}}
-@media(max-width:900px){.case-head{grid-template-columns:1fr}}
-@media(max-width:700px){.case-block{grid-template-columns:1fr}.case{padding-top:100px}.case-compare{padding:24px}}
+@media(max-width:900px){.case-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.case-block{grid-template-columns:minmax(0,1fr)}.case{padding-top:100px}.case-compare{padding:24px}}
