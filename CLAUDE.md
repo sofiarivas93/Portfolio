@@ -23,7 +23,10 @@ Portfolio web de Sofia Rivas, Product Designer e Ingeniera de Software (Paraguay
 
 ## Idioma
 
-- Todo el contenido visible está en **español** (primera versión). Más adelante habrá versión en inglés, así que no dejes textos sueltos dentro del JSX cuando sea fácil centralizarlos en `src/data/`.
+- La home está en **español e inglés**. El idioma inicial es el del navegador (otros idiomas → inglés) y la elección del menú "ES/EN" se guarda en `localStorage`. Los textos fijos están en `content.js` (`content.es` / `content.en`) y los componentes los leen con `useLang()` de `src/i18n.jsx`.
+- Proyectos: `projects.js` tiene la versión en español completa; `projects-en.js` tiene solo los textos en inglés por slug, que `localize()` combina encima. Al cambiar un texto de un caso, actualiza los dos archivos. Los proyectos ocultos todavía no tienen traducción.
+- El CV (`assets/Sofia-Rivas-CV.pdf`) está en inglés para todos los idiomas.
+- No dejes textos sueltos dentro del JSX: centralízalos en `src/data/`.
 - Conversa conmigo en español. Nombres de código y variables en inglés.
 
 ## Diseño

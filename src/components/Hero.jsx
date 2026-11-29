@@ -1,7 +1,9 @@
-import { hero } from '../data/content.js'
+import { useLang } from '../i18n.jsx'
 import Photo from './Photo.jsx'
 
 export default function Hero() {
+  const { hero } = useLang().t
+
   return (
     <section id="inicio" className="hero">
       <div className="wrap hero-grid">

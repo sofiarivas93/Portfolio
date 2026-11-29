@@ -3,6 +3,7 @@
 // - color: nota de fondo de la tarjeta (sage, lilac, peach, steel, butter). Define también su inclinación.
 // - hidden: true oculta el proyecto en todo el sitio (home, rutas y build) hasta que su caso esté listo.
 // - featured: posición en la home (1, 2, …). discipline, headline, summary y coverColor son los textos y el color de esa tarjeta.
+// - Versión en inglés: en projects-en.js, por slug. Solo textos; lo que falte se muestra en español.
 // - image: imagen de la tarjeta y portada del caso de estudio (dentro de public/).
 // - caseStudy: contenido del caso. Cada sección acepta:
 //     - un string o una lista de párrafos, o
@@ -33,6 +34,8 @@
 //   images: galería final. Si está vacía, no se muestra la sección Imágenes.
 //   Los campos vacíos se muestran como "Contenido pendiente." No inventar métricas ni resultados:
 //   completar solo con datos del CV o de los casos entregados por Sofia.
+
+import en from './projects-en.js'
 
 const emptyCase = (slug) => ({
   context: '',
@@ -849,4 +852,33 @@ const allProjects = [
 // Solo los proyectos publicados: la home, las rutas, el "Siguiente proyecto" y el build los usan.
 export const projects = allProjects.filter((p) => !p.hidden)
 
-export const getProject = (slug) => projects.find((p) => p.slug === slug)
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+
+// Combina la traducción encima del original: objetos campo por campo, listas posición por posición.
+// undefined, null o {} dejan el valor original.
+function merge(base, over) {
+  if (over === undefined || over === null) return base
+  if (Array.isArray(base) && Array.isArray(over)) {
+    return Array.from({ length: Math.max(base.length, over.length) }, (_, i) => merge(base[i], over[i]))
+  }
+  if (isObject(base) && isObject(over)) {
+    const out = { ...base }
+    for (const key of Object.keys(over)) out[key] = merge(base[key], over[key])
+    return out
+  }
+  return over
+}
+
+const translations = { en }
+const cache = new Map()
+
+// El proyecto en el idioma pedido (tarjeta y caso de estudio). Sin traducción, queda en español.
+export function localize(project, lang) {
+  const t = translations[lang]?.[project?.slug]
+  if (!t) return project
+  const key = `${lang}:${project.slug}`
+  if (!cache.has(key)) cache.set(key, merge(project, t))
+  return cache.get(key)
+}
+
+export const getProject =(slug) => projects.find((p) => p.slug === slug)

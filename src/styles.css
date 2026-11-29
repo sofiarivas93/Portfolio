@@ -21,6 +21,15 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 .pill a{min-width:9rem;padding:9px 16px;border-radius:999px;text-align:center;text-decoration:none;font:500 .98rem var(--heading)}
 .pill a.on{background:var(--ink);color:var(--paper)}
 .pill a:not(.on):hover{background:rgba(38,36,31,.08)}
+.lang{position:relative;display:flex}
+.lang-toggle{display:flex;align-items:center;gap:10px;padding:9px 16px;border:0;border-radius:999px;background:none;color:inherit;font:500 .98rem var(--heading);cursor:pointer}
+.lang-toggle:hover,.lang-toggle[aria-expanded="true"]{background:rgba(38,36,31,.08)}
+.lang-list{position:absolute;top:calc(100% + 10px);right:0;min-width:10rem;margin:0;padding:5px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(38,36,31,.12)}
+.lang-list button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:0;border-radius:11px;background:none;color:inherit;font:500 .95rem var(--heading);text-align:left;cursor:pointer}
+.lang-list button span{width:1.6em;color:var(--muted);font-size:.85em}
+.lang-list button:hover{background:rgba(38,36,31,.08)}
+.lang-list button[aria-current]{background:var(--ink);color:var(--paper)}
+.lang-list button[aria-current] span{color:inherit}
 .dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;align-items:flex-end;z-index:5}
 .dots a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:.9rem}
 .dots span{display:none}
@@ -102,7 +111,8 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 
 @media(max-width:1000px){.hero-grid,.about{grid-template-columns:minmax(0,1fr)}.about-visual{justify-self:center}.hero-photo{max-width:100%}}
 @media(max-width:900px){.dots{display:none}.wrap{padding:0 28px}}
-@media(max-width:700px){.name{display:none}.top{padding:12px}.pill a{min-width:0;padding:8px 14px;font-size:.92rem}.skills{grid-template-columns:minmax(0,1fr)}.skill{min-height:0}}
+@media(max-width:700px){.name{display:none}.top{padding:12px}.pill a{min-width:0;padding:8px 14px;font-size:.92rem}.lang-toggle{padding:8px 12px;gap:6px;font-size:.92rem}.pill a,.lang-toggle{white-space:nowrap}.skills{grid-template-columns:minmax(0,1fr)}.skill{min-height:0}}
+@media(max-width:400px){.top{padding:12px 8px}.pill{gap:0;padding:4px}.pill a{padding:8px 10px;font-size:.88rem}.lang-toggle{padding:8px 9px;gap:4px;font-size:.88rem}}
 @media(max-width:560px){section{padding-top:100px}
 .about-visual{height:auto}
 .about-visual .polaroid,.career{position:relative;left:auto;top:auto;max-width:100%}

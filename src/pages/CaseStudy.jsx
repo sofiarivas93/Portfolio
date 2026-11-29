@@ -2,13 +2,24 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Photo from '../components/Photo.jsx'
-import { caseStudy as t, site } from '../data/content.js'
-import { getProject, projects } from '../data/projects.js'
+import { site } from '../data/content.js'
+import { getProject, localize, projects } from '../data/projects.js'
+import { useLang } from '../i18n.jsx'
 import { asset } from '../lib.js'
 import arrow from '../assets/icons/arrow.svg'
 
 const toList = (value) => (Array.isArray(value) ? value : [value]).filter(Boolean)
-const percent = new Intl.NumberFormat('es', { maximumFractionDigits: 1 })
+const percentFormats = {}
+
+// Etiquetas fijas de la página en el idioma activo (content.js → caseStudy).
+const useText = () => useLang().t.caseStudy
+
+// 87,5 en español y 87.5 en inglés.
+function usePercent() {
+  const { lang } = useLang()
+  percentFormats[lang] ??= new Intl.NumberFormat(lang, { maximumFractionDigits: 1 })
+  return percentFormats[lang]
+}
 
 function Paragraphs({ value, className }) {
   return toList(value).map((p, i) => (
@@ -20,12 +31,13 @@ function Paragraphs({ value, className }) {
 
 // Polaroids con el espacio "Agrega imagen: …" mientras falte el archivo.
 function Gallery({ images, title }) {
+  const t = useText()
   if (!images?.length) return null
   return (
     <div className="case-gallery">
       {images.map((img, i) => (
         <figure key={img.src} className="polaroid">
-          <Photo key={img.src} src={img.src} alt={img.alt || `${title}, imagen ${i + 1}`} />
+          <Photo key={img.src} src={img.src} alt={img.alt || `${title}, ${t.image} ${i + 1}`} />
           {img.caption && <figcaption>{img.caption}</figcaption>}
         </figure>
       ))}
@@ -64,6 +76,7 @@ function Figures({ figures }) {
 
 // Antes y después de un porcentaje, con barras sobre una escala de 0 a 100%.
 function Comparison({ data }) {
+  const percent = usePercent()
   return (
     <div className="case-compare">
       <div className="compare-read">
@@ -160,6 +173,7 @@ function Cycle({ cycle }) {
 
 // Mockup completo y, al lado, un recorte ampliado con el área de atención marcada.
 function Mockup({ mockup }) {
+  const t = useText()
   const { zoom } = mockup
   return (
     <div className="case-mockup">
@@ -197,6 +211,7 @@ function Note({ value }) {
 
 // Barras horizontales de una sola serie, con el valor escrito y la meta como línea punteada.
 function Chart({ chart }) {
+  const percent = usePercent()
   const max = Math.max(chart.goal ?? 0, ...chart.items.map((d) => d.value))
   return (
     <figure className="case-chart">
@@ -223,6 +238,7 @@ function Chart({ chart }) {
 }
 
 function Table({ table }) {
+  const t = useText()
   return (
     <div className="case-table">
       <b className="case-label">{table.caption}</b>
@@ -257,6 +273,7 @@ function Table({ table }) {
 // Un elemento de lista: texto simple, { title, text } o, con tag, un bloque numerado
 // que puede incluir la pregunta que responde, el cambio tras la prueba e imágenes.
 function Item({ item, title: caseTitle }) {
+  const t = useText()
   if (typeof item === 'string') return <li>{item}</li>
 
   if (!item.title && item.href) {
@@ -327,6 +344,7 @@ function Item({ item, title: caseTitle }) {
 // { intro, steps, cards, items, questions, flow, chart, table, quotes, images, note }.
 // Si no hay nada, muestra el aviso de contenido pendiente.
 function Content({ value, title }) {
+  const t = useText()
   const isList = Array.isArray(value) && value.some((v) => typeof v === 'object')
   const rich = isList ? { items: value } : value && typeof value === 'object' && !Array.isArray(value) ? value : null
 
@@ -467,11 +485,14 @@ const SECTIONS = [
 
 export default function CaseStudy() {
   const { slug } = useParams()
-  const project = getProject(slug)
+  const { lang, t: text } = useLang()
+  const t = text.caseStudy
+  const original = getProject(slug)
+  const project = original && localize(original, lang)
 
   useEffect(() => {
-    document.title = project ? `${project.title} — ${site.name}` : site.title
-  }, [project])
+    document.title = project ? `${project.title} — ${site.name}` : text.title
+  }, [project, text])
 
   if (!project) {
     return (
@@ -494,8 +515,8 @@ export default function CaseStudy() {
   const c = project.caseStudy
   const summary = c.summary ?? {}
   const titleOf = (key) => c.titles?.[key] ?? t.sections[key]
-  const index = projects.indexOf(project)
-  const next = projects[(index + 1) % projects.length]
+  const index = projects.indexOf(original)
+  const next = localize(projects[(index + 1) % projects.length], lang)
 
   return (
     <>

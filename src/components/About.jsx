@@ -1,4 +1,5 @@
-import { about, site } from '../data/content.js'
+import { site } from '../data/content.js'
+import { useLang } from '../i18n.jsx'
 import { asset } from '../lib.js'
 import Photo from './Photo.jsx'
 import arrowDown from '../assets/icons/arrow-down.svg'
@@ -8,6 +9,8 @@ import linkedin from '../assets/icons/linkedin.svg'
 const icons = { linkedin }
 
 export default function About() {
+  const { about } = useLang().t
+
   return (
     <section id="sobre-mi">
       <div className="wrap about">
