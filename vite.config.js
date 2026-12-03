@@ -28,7 +28,8 @@ function spaRoutes() {
 
 // https://vite.dev/config/
 // `base` debe coincidir con el nombre del repositorio en GitHub Pages.
+// En Cloudflare Pages (variable CF_PAGES) el sitio vive en la raíz del dominio.
 export default defineConfig({
   plugins: [react(), spaRoutes()],
-  base: '/Portfolio/',
+  base: process.env.CF_PAGES ? '/' : '/Portfolio/',
 })
