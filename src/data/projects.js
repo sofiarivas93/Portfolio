@@ -31,6 +31,8 @@
 //   Un item { text, href } sin title muestra el texto seguido del enlace (por ejemplo, publicaciones).
 //   titles (opcional) reemplaza el título de una sección, por ejemplo { solution: 'Tres intervenciones' }.
 //   cta (opcional): { text, link } al final del caso; el enlace abre el correo.
+//   accordion ({ label, defaultIndex, expandRatio, items: [{ src, alt, label, tag }] }) muestra varias
+//   imágenes en una galería en acordeón: el panel activo se expande (ver components/AccordionGallery.jsx).
 //   images: galería final. Si está vacía, no se muestra la sección Imágenes.
 //   Los campos vacíos se muestran como "Contenido pendiente." No inventar métricas ni resultados:
 //   completar solo con datos del CV o de los casos entregados por Sofia.
@@ -55,10 +57,9 @@ const emptyCase = (slug) => ({
 const allProjects = [
   {
     slug: 'che-roga-pora-exterior',
-    hidden: true, // Caso aún no trabajado: oculto en esta versión.
     title: 'Che Róga Porã',
-    meta: '2025 — 2026 · Web · B2G',
-    description: 'Crédito de vivienda para paraguayos en el exterior.',
+    meta: '2025 — 2026 · Web · B2G · Fintech',
+    description: 'Crédito de vivienda para paraguayos residentes en el exterior.',
     featured: 2,
     discipline: 'Product design',
     headline: 'Crédito de vivienda para paraguayos en el exterior',
@@ -70,34 +71,57 @@ const allProjects = [
     caseStudy: {
       summary: {
         intro:
-          'Rediseñé la solicitud de crédito de un programa de vivienda del Gobierno para que una persona en Estados Unidos o España pueda completarla desde donde vive.',
+          'Diseño y adaptación del proceso de solicitud de crédito hipotecario de Che Róga Porã para paraguayos residentes en el exterior, incorporando requisitos documentales internacionales, validaciones de identidad y nuevas alternativas para la firma de documentos.',
         facts: [
-          { label: 'Rol', value: 'Única diseñadora de producto' },
-          { label: 'Equipo', value: 'ITTI, con Project Manager, Tech Lead y analistas' },
-          {
-            label: 'Clientes',
-            value: 'Agencia Financiera de Desarrollo (AFD) y entidades financieras del programa',
-          },
+          { label: 'Rol', value: 'Product Designer' },
           { label: 'Período', value: '2025–2026' },
+          { label: 'Equipo', value: 'ITTI, con Project Manager, Tech Lead y analistas' },
+          { label: 'Clientes', value: 'Agencia Financiera de Desarrollo (AFD) y entidades financieras del programa' },
         ],
         highlights: [
           { value: '2', label: 'países de lanzamiento' },
           { value: '880', label: 'postulaciones iniciadas (marzo de 2026)' },
           { value: '31', label: 'créditos preaprobados (marzo de 2026)' },
         ],
+        // Reemplaza la portada: captura enmarcada bajo las cifras.
+        figure: {
+          src: 'assets/che-roga-pora-exterior-landing.png',
+          alt: 'Hero de la landing de Che Róga Porã: "Tu casa propia, estés donde estés", con códigos QR para España y EE. UU. y cuatro opciones de crédito',
+          bg: 'success-soft',
+          fit: 'contain',
+          ratio: '1600 / 896',
+          caption: 'La landing explica la oportunidad y los requisitos antes de iniciar la solicitud.',
+        },
       },
-      titles: { results: 'Qué aprendí probando' },
-      context:
-        'Che Róga Porã es un programa del Gobierno del Paraguay, a cargo del Ministerio de Urbanismo, Vivienda y Hábitat, que busca enfrentar el déficit habitacional y permitir que familias sin acceso a préstamos en el sistema financiero tengan su casa propia. Con su extensión al exterior, el Estado presentó por primera vez una propuesta concreta para los compatriotas que viven fuera.',
+      context: [
+        'Che Róga Porã es un programa habitacional del Gobierno del Paraguay, liderado por el Ministerio de Urbanismo, Vivienda y Hábitat (MUVH), que busca facilitar el acceso a la vivienda propia mediante créditos con condiciones accesibles.',
+        'Como parte de su expansión, el programa incorporó la posibilidad de que paraguayos residentes en el exterior pudieran solicitar un crédito para adquirir una vivienda en Paraguay, inicialmente desde España y Estados Unidos.',
+        'Esta iniciativa requería adaptar tanto la experiencia digital de solicitud como los procesos internos de gestión, considerando las particularidades documentales y financieras de quienes viven fuera del país.',
+      ],
       problem: {
-        intro:
-          'Para ellos, la solicitud suma requisitos. Deben tener ingresos formales en su país de residencia, con documentos apostillados o legalizados por el consulado. Necesitan un codeudor residente en Paraguay y una forma de firmar, en persona o por un apoderado con carta poder. Además, sus teléfonos tienen prefijos de otro país y su cédula puede estar vencida después de años afuera.',
-        questions: ['¿Cómo podemos pedir más requisitos a quien está lejos, sin que abandone la solicitud?'],
-        images: [
-          { src: 'assets/che-roga-pora-exterior-requisitos.jpg', alt: 'Sección de la landing: Requisitos Clave del Solicitante (Compatriota en el Extranjero)', caption: 'Requisitos clave del solicitante en la landing' },
+        intro: [
+          'El flujo original había sido diseñado para ciudadanos residentes en Paraguay. Extenderlo a personas que viven en el exterior implicaba **resolver nuevas necesidades que no estaban contempladas en la experiencia existente**.',
+          'El desafío era incorporar todos estos requisitos sin convertir la solicitud en un proceso confuso o excesivamente complejo.',
+        ],
+        questionsLabel: 'La pregunta que guió el diseño fue',
+        questions: [
+          '¿Cómo permitir que un paraguayo residente en el exterior solicite un crédito para su vivienda en Paraguay, completando los requisitos adicionales de forma clara y desde otro país?',
+        ],
+        figures: [
+          {
+            src: 'assets/che-roga-pora-exterior-requisitos.png',
+            alt: 'Sección de la landing "Requisitos Clave del Solicitante (Compatriota en el Extranjero)" junto a la foto de una familia frente a su casa',
+            bg: 'success-soft',
+            fit: 'contain',
+            ratio: '1600 / 995',
+            caption: 'Requisitos Clave del Solicitante (Compatriota en el Extranjero) · Extracto de la landing.',
+          },
         ],
       },
-      role: 'Soy la única diseñadora del proyecto. Trabajo de cerca con el Project Manager, el Tech Lead y los analistas, y tengo reuniones periódicas con las entidades de la AFD y con representantes de las entidades financieras del programa.',
+      role: [
+        'Trabajé junto al Product Manager, Tech Lead y analistas, coordinando decisiones con el cliente y representantes de las entidades financieras participantes.',
+        'Mi responsabilidad abarcó el diseño de la experiencia de solicitud para usuarios en el exterior, la definición de los flujos y sus validaciones, la comunicación de requisitos documentales y las adaptaciones necesarias en el backoffice para gestionar estas solicitudes.',
+      ],
       process: {
         items: [
           'Mapeé el recorrido del usuario paraguayo con un customer journey, como base para ver dónde cambia el flujo de quien vive afuera.',
@@ -106,30 +130,33 @@ const allProjects = [
           'Hice demos de avance con los clientes y ajusté el mensaje y el flujo en cada reunión.',
           'Probé ambos flujos, el tradicional y el del exterior, de manera informal con compañeros de la oficina ajenos al proyecto. Cada persona recorrió uno de los dos.',
         ],
-        images: [
-          { src: 'assets/che-roga-pora-exterior-customer-journey.jpg', alt: 'Customer journey del usuario paraguayo', caption: 'Customer journey' },
-          { src: 'assets/che-roga-pora-exterior-variantes.jpg', alt: 'Esquema de las variantes del flujo', caption: 'Variantes del flujo' },
-        ],
       },
       methods: [],
+      // Título en negrita en su propia línea (ver .case-decisions en styles.css). text acepta varias líneas.
       decisions: {
         items: [
           {
             title: 'Explicar antes de pedir.',
-            text: 'Al principio nadie sabía con certeza qué documentación sería obligatoria. Cuando las entidades financieras acordaron la lista final, escribí la landing con los requisitos y la revisé varias veces con el cliente hasta que fuera clara, simple y completa.',
-          },
-          {
-            title: 'Adaptar el flujo a quien vive afuera.',
-            text: '',
-            points: [
-              'Se pregunta el país de residencia primero, y según eso el código de verificación va a un número +1 o +34.',
-              'La selfie se compara con la primera hoja del pasaporte en lugar de la cédula, porque la cédula puede no estar actualizada y el pasaporte sí.',
-              'Los datos personales se completan a mano, ya que no hay foto de cédula de la que extraerlos.',
+            text: [
+              'Diseñé una página informativa independiente para el programa en el exterior, inicialmente disponible para residentes en España y Estados Unidos.',
+              'La página presenta los requisitos de participación, los documentos necesarios y las condiciones para completar la solicitud. Esto permite que las personas conozcan las exigencias antes de comenzar un proceso que requiere reunir documentación específica.',
             ],
           },
           {
-            title: 'Un orden intuitivo.',
-            text: 'Entre las variantes que comparé, elegí pedir primero todo lo que corresponde al solicitante (sus datos y documentos), luego sus ingresos, que también son parte de sus datos, y al final el representante legal y el codeudor.',
+            title: 'Adaptar el flujo a quien vive afuera.',
+            text: [
+              'El proceso tradicional utilizaba la cédula de identidad paraguaya para extraer los datos personales y validar la identidad mediante una selfie.',
+              'Para los residentes en el exterior incorporamos la primera página del pasaporte como referencia para la validación de identidad. Esta decisión se basa en que una persona que lleva años viviendo fuera del país podría tener una fotografía de su cédula desactualizada.',
+              'Además, fue necesario solicitar manualmente los datos personales que en el flujo tradicional se obtenían mediante la lectura de la cédula.',
+              'Posteriormente, el usuario debía adjuntar fotos de su cédula paraguaya y el documento que acreditara su residencia legal en el país donde vivía.',
+            ],
+          },
+          {
+            title: 'Incorporar documentación internacional.',
+            text: [
+              'Se agregó un paso específico para acreditar ingresos formales en el país de residencia. Entre los documentos admitidos se encontraban contratos laborales, certificados de vida laboral, declaraciones juradas de impuestos y comprobantes de nómina.',
+              'También se informó que la documentación debía estar apostillada o legalizada por el consulado, según correspondiera.',
+            ],
           },
           {
             title: 'Reducir el abandono.',
@@ -140,23 +167,19 @@ const allProjects = [
             text: 'Con los clientes decidimos pedir un solo codeudor y acordamos qué datos solicitar del codeudor y del representante legal.',
           },
         ],
-        images: [
-          { src: 'assets/che-roga-pora-exterior-paso-tradicional.jpg', alt: 'Un mismo paso en la versión tradicional', caption: 'Versión tradicional' },
-          { src: 'assets/che-roga-pora-exterior-paso-exterior.jpg', alt: 'El mismo paso en la versión para quien vive en el exterior', caption: 'Versión para el exterior' },
-        ],
       },
       solution: {
         intro: 'Flujo para el solicitante:',
         steps: [
-          'País de residencia y verificación del celular con prefijo internacional',
-          'Selfie y foto de la primera hoja del pasaporte',
-          'Datos de identidad',
-          'Fotos de la cédula y, opcional, del documento de residencia legal',
-          'Comprobantes de ingresos',
-          'Firma personal o representante legal',
-          'Datos del representante y carta poder, si corresponde',
-          'Datos del codeudor',
-          'Desde aquí se suma al flujo común: ubicación de la vivienda, constructora y entidad financiera',
+          'Selección del país de residencia y envío del código OTP al número correspondiente (+34 o +1)',
+          'Validación de identidad mediante selfie y pasaporte.',
+          'Carga de cédula paraguaya y documento de residencia legal.',
+          'Ingreso de datos personales y documentación de respaldo.',
+          'Presentación de comprobantes de ingresos.',
+          'Selección de modalidad de firma: presencial o mediante representante legal.',
+          'Registro de los datos del representante, cuando corresponda.',
+          'Registro de los datos del codeudor.',
+          'Una vez completados estos requisitos, el usuario continúa con el flujo habitual: selección de la ubicación de la vivienda, constructora y entidad financiera con la que desea solicitar el crédito.',
         ],
         items: [
           {
@@ -164,55 +187,104 @@ const allProjects = [
             text: 'Las solicitudes del exterior llegan a un menú independiente, porque tienen un tratamiento particular. Cuando se aprueban pasan a la bandeja general, donde un identificador de país junto al número de documento indica de dónde viene cada una.',
           },
         ],
-        images: [
-          { src: 'assets/che-roga-pora-exterior-paso-1.jpg', alt: 'Paso 1: país de residencia y verificación del celular', caption: '1. País de residencia y verificación' },
-          { src: 'assets/che-roga-pora-exterior-paso-2.jpg', alt: 'Paso 2: selfie y foto de la primera hoja del pasaporte', caption: '2. Selfie y pasaporte' },
-          { src: 'assets/che-roga-pora-exterior-paso-3.jpg', alt: 'Paso 3: datos de identidad', caption: '3. Datos de identidad' },
-          { src: 'assets/che-roga-pora-exterior-paso-4.jpg', alt: 'Paso 4: fotos de la cédula y del documento de residencia legal', caption: '4. Cédula y residencia legal' },
-          { src: 'assets/che-roga-pora-exterior-paso-5.jpg', alt: 'Paso 5: comprobantes de ingresos', caption: '5. Comprobantes de ingresos' },
-          { src: 'assets/che-roga-pora-exterior-paso-6.jpg', alt: 'Paso 6: firma personal o representante legal', caption: '6. Firma o representante legal' },
-          { src: 'assets/che-roga-pora-exterior-paso-7.jpg', alt: 'Paso 7: datos del representante y carta poder', caption: '7. Representante y carta poder' },
-          { src: 'assets/che-roga-pora-exterior-paso-8.jpg', alt: 'Paso 8: datos del codeudor', caption: '8. Codeudor' },
-          { src: 'assets/che-roga-pora-exterior-backoffice.jpg', alt: 'Bandeja de solicitudes aprobadas con banderas y filtro de país', caption: 'Backoffice: solicitudes aprobadas' },
-        ],
+        // Galería en acordeón: el panel activo se expande. tag: número que se ve en cada franja.
+        accordion: {
+          label: 'Pantallas del flujo del solicitante',
+          defaultIndex: 4, // Comprobantes de ingresos, como en el diseño.
+          items: [
+            {
+              src: 'assets/che-roga-pora-exterior-paso-1.jpg',
+              tag: '1',
+              label: 'País de residencia y verificación',
+              alt: 'Paso 1: formulario con cédula, fecha de nacimiento, país de residencia y celular con prefijo +1 para verificar',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-2.jpg',
+              tag: '2',
+              label: 'Selfie y pasaporte',
+              alt: 'Paso 2: instrucciones para tomar una foto de la primera hoja del pasaporte',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-3.jpg',
+              tag: '3',
+              label: 'Datos de identidad',
+              alt: 'Paso 3: formulario de datos de identidad con número y vencimiento del pasaporte',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-4.jpg',
+              tag: '4',
+              label: 'Cédula y residencia legal',
+              alt: 'Paso 4: carga de fotos del frente y dorso de la cédula y, opcional, del documento de residencia legal',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-5.jpg',
+              tag: '5',
+              label: 'Comprobantes de ingresos',
+              alt: 'Paso 5: carga de comprobantes de ingresos con la lista visible de documentos aceptados',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-6.jpg',
+              tag: '6',
+              label: 'Firma o representante legal',
+              alt: 'Paso 6: elegir entre firmar personalmente en Paraguay o designar un representante legal',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-7.jpg',
+              tag: '7',
+              label: 'Representante y carta poder',
+              alt: 'Paso 7: datos del representante legal y carga de la carta poder, con el correo opcional',
+            },
+            {
+              src: 'assets/che-roga-pora-exterior-paso-8.jpg',
+              tag: '8',
+              label: 'Codeudor',
+              alt: 'Paso 8: datos del codeudor residente en Paraguay, con el correo opcional',
+            },
+          ],
+        },
       },
       results: {
         intro: 'Las pruebas con compañeros mostraron dos fricciones que cambiaron el diseño.',
         items: [
           {
-            title: 'Comprobante de ingresos: nadie sabía qué subir.',
-            text: 'Muchas personas se detenían en esa pantalla porque no sabían qué documento era válido, y no recordaban el texto de la landing. Primero agregué un tooltip de ayuda, pero no resolvió el problema: la gente seguía bloqueada y lo ignoraba. Entonces puse en la pantalla un texto visible con los documentos aceptados, y en las pruebas siguientes las personas pudieron completar el paso.',
+            text: [
+              'La solución fue implementada y se encuentra en producción.',
+              'Según el último reporte oficial publicado por el Ministerio de Urbanismo, Vivienda y Hábitat (MUVH), la iniciativa registró:',
+            ],
+            points: [
+              '**880 solicitudes iniciadas** por paraguayos residentes en el exterior.',
+              '**31 créditos preaprobados** tras las rondas informativas realizadas en el extranjero.',
+              '**2 mercados habilitados inicialmente:** España y Estados Unidos.',
+            ],
+            after:
+              'Estos resultados reflejan la adopción inicial de una nueva modalidad de acceso al programa y la posibilidad de gestionar solicitudes internacionales a través de la plataforma digital.',
           },
           {
-            title: 'Correo del codeudor y del representante: un campo que bloqueaba.',
-            text: 'Varios usuarios no podían completarlo. Lo validé con las entidades financieras, que confirmaron que no era imprescindible porque el celular alcanzaba. Dejó de ser obligatorio.',
+            text: [
+              '**Mejoras post lanzamiento:**',
+              'Comprobante de ingresos: Muchas personas se detenían en esa pantalla porque no sabían qué documento era válido subir, y no recordaban el texto explicativo de la landing. Primero agregué un tooltip de ayuda, pero no resolvió el problema: la gente seguía bloqueada y lo ignoraba. Entonces puse en la pantalla un texto visible con los documentos aceptados, y en las pruebas siguientes las personas pudieron completar el paso sin problemas.',
+            ],
           },
-          {
-            title: 'Resultado del programa:',
-            text: 'se informaron 880 postulaciones iniciadas y 31 créditos preaprobados, 26 de ellos en España. La plataforma que diseñé es parte de ese resultado, junto con el trabajo del Ministerio y las giras informativas.',
-          },
-        ],
-        images: [
-          { src: 'assets/che-roga-pora-exterior-ingresos-tooltip.jpg', alt: 'Pantalla de comprobantes de ingresos con tooltip de ayuda', caption: 'Antes: ayuda en un tooltip' },
-          { src: 'assets/che-roga-pora-exterior-ingresos-texto.jpg', alt: 'Pantalla de comprobantes de ingresos con el texto visible de documentos aceptados', caption: 'Después: documentos aceptados a la vista' },
-          { src: 'assets/che-roga-pora-exterior-representante.jpg', alt: 'Pantalla del representante legal con el correo opcional', caption: 'Representante: correo opcional' },
-          { src: 'assets/che-roga-pora-exterior-codeudor.jpg', alt: 'Pantalla del codeudor con el correo opcional', caption: 'Codeudor: correo opcional' },
         ],
       },
       learnings: {
         items: [
           {
-            title: 'Un tooltip no reemplaza al texto visible.',
-            text: 'Si la información es necesaria para avanzar, tiene que estar a la vista.',
+            title: 'Diseñar también implica resolver incertidumbres.',
+            text: 'Uno de los principales aprendizajes fue la importancia de involucrar a las instituciones desde las primeras etapas. En productos financieros, los requisitos regulatorios y operativos condicionan directamente la experiencia, por lo que es fundamental comprenderlos antes de definir los flujos.',
           },
-          'Pedir más a quien está lejos exige explicar primero qué se pide y por qué.',
-          'Validar con el negocio qué es imprescindible permite quitar campos que solo generan fricción.',
-          'El contexto de cada persona cambia el diseño, como el prefijo del teléfono o el pasaporte en lugar de la cédula.',
-          'Un cambio para usuarios también lo es para quienes operan el backoffice.',
+          {
+            title: 'La claridad es parte de la funcionalidad.',
+            text: 'No alcanza con permitir que el usuario adjunte documentos. También necesita entender qué documento debe presentar, dónde conseguirlo y qué condiciones debe cumplir para que sea aceptado.',
+          },
+          {
+            title: 'La experiencia no termina en la interfaz del usuario.',
+            text: 'La adaptación del backoffice fue tan importante como el nuevo flujo de solicitud. Para que el servicio funcionara, también era necesario que los equipos internos pudieran identificar, procesar y dar seguimiento a las solicitudes internacionales.',
+          },
         ],
       },
       nextSteps:
-        'Extender la oportunidad a más países, algo que la propia landing anuncia, y probar el flujo con paraguayos que vivan afuera.',
+        'Profundizar la validación de la experiencia con paraguayos residentes en el exterior, identificando dificultades durante la carga documental y oportunidades para reducir el abandono de solicitudes.',
       images: [],
     },
   },

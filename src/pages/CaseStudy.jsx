@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import AccordionGallery from '../components/AccordionGallery.jsx'
 import Nav from '../components/Nav.jsx'
 import Photo from '../components/Photo.jsx'
 import { site } from '../data/content.js'
@@ -21,10 +22,16 @@ function usePercent() {
   return percentFormats[lang]
 }
 
+// Texto con **negritas**: los tramos entre ** se muestran en <strong>.
+function Rich({ text }) {
+  if (typeof text !== 'string' || !text.includes('**')) return text
+  return text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>))
+}
+
 function Paragraphs({ value, className }) {
   return toList(value).map((p, i) => (
     <p key={i} className={className}>
-      {p}
+      <Rich text={p} />
     </p>
   ))
 }
@@ -50,7 +57,7 @@ function Figure({ figure, wide }) {
   const className = ['case-figure', figure.fit === 'contain' && 'fit-contain', (wide || figure.ratio) && 'wide']
     .filter(Boolean)
     .join(' ')
-  return (
+  const frame = (
     <figure
       className={className}
       style={{
@@ -60,6 +67,14 @@ function Figure({ figure, wide }) {
     >
       <Photo src={figure.src} alt={figure.alt} imgStyle={figure.imgStyle} />
     </figure>
+  )
+  // caption: texto debajo del marco, fuera del color de fondo.
+  if (!figure.caption) return frame
+  return (
+    <div className="case-figure-wrap">
+      {frame}
+      <p className="case-caption">{figure.caption}</p>
+    </div>
   )
 }
 
@@ -274,7 +289,12 @@ function Table({ table }) {
 // que puede incluir la pregunta que responde, el cambio tras la prueba e imágenes.
 function Item({ item, title: caseTitle }) {
   const t = useText()
-  if (typeof item === 'string') return <li>{item}</li>
+  if (typeof item === 'string')
+    return (
+      <li>
+        <Rich text={item} />
+      </li>
+    )
 
   if (!item.title && item.href) {
     return (
@@ -286,7 +306,34 @@ function Item({ item, title: caseTitle }) {
       </li>
     )
   }
-  if (!item.title) return <li>{item.text}</li>
+  const points = item.points?.length > 0 && (
+    <ul className="case-points">
+      {item.points.map((point) => (
+        <li key={point}>
+          <Rich text={point} />
+        </li>
+      ))}
+    </ul>
+  )
+
+  // Sin título: párrafos, viñetas (points) y un cierre opcional (after).
+  if (!item.title) {
+    return (
+      <li>
+        <Paragraphs value={item.text} />
+        {points}
+        <Paragraphs value={item.after} />
+      </li>
+    )
+  }
+
+  // Varias líneas de texto, separadas por saltos de línea.
+  const text = toList(item.text).map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      <Rich text={line} />
+    </Fragment>
+  ))
 
   const title = item.href ? (
     <a href={item.href} target="_blank" rel="noreferrer">
@@ -327,15 +374,9 @@ function Item({ item, title: caseTitle }) {
   return (
     <li>
       <span>
-        <strong>{title}</strong> {item.text}
+        <strong>{title}</strong> {text}
       </span>
-      {item.points?.length > 0 && (
-        <ul className="case-points">
-          {item.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      )}
+      {points}
     </li>
   )
 }
@@ -360,6 +401,7 @@ function Content({ value, title }) {
     items = [],
     numbered,
     questions = [],
+    questionsLabel,
     shift,
     cycle,
     flow,
@@ -369,6 +411,7 @@ function Content({ value, title }) {
     quotes = [],
     images = [],
     figures = [],
+    accordion,
     note,
   } = rich
   const empty =
@@ -380,6 +423,7 @@ function Content({ value, title }) {
     !chart &&
     !comparison &&
     !table &&
+    !accordion &&
     [steps, cards, items, questions, quotes, images, figures].every((l) => l.length === 0)
   if (empty) return <p className="pending">{t.pending}</p>
 
@@ -417,7 +461,7 @@ function Content({ value, title }) {
       )}
       {questions.length > 0 && (
         <>
-          <b className="case-label case-questions-label">{t.questions}</b>
+          <b className="case-label case-questions-label">{questionsLabel ?? t.questions}</b>
           <ul className="case-questions">
             {questions.map((q) => (
               <li key={q}>{q}</li>
@@ -451,6 +495,14 @@ function Content({ value, title }) {
             </blockquote>
           ))}
         </div>
+      )}
+      {accordion && (
+        <AccordionGallery
+          items={accordion.items}
+          defaultIndex={accordion.defaultIndex}
+          expandRatio={accordion.expandRatio}
+          label={accordion.label}
+        />
       )}
       <Gallery images={images} title={title} />
       <Note value={note} />
@@ -529,13 +581,13 @@ export default function CaseStudy() {
           </Link>
 
           <p className="case-meta">{project.meta}</p>
-          <header className={summary.collage ? 'case-head no-cover' : 'case-head'}>
+          <header className={summary.collage || summary.figure ? 'case-head no-cover' : 'case-head'}>
             <div>
               <h1>{project.title}</h1>
               <p className="sub">{project.description}</p>
               <Paragraphs value={summary.intro} className="case-intro" />
             </div>
-            {!summary.collage && (
+            {!summary.collage && !summary.figure && (
               <figure
                 className="note case-cover"
                 style={{ background: `var(--${project.coverColor ?? project.color})` }}
@@ -568,6 +620,11 @@ export default function CaseStudy() {
           )}
 
           {summary.collage && <Collage collage={summary.collage} />}
+          {summary.figure && (
+            <div className="case-summary-figure">
+              <Figure figure={summary.figure} wide />
+            </div>
+          )}
 
           {SECTIONS.filter((s) => !s.optional || c[s.key] !== undefined).map((s) => (
             <Block key={s.key} name={s.key} title={titleOf(s.key)} wideFigure={c[s.key]?.wideFigure}>

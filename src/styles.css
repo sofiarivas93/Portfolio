@@ -70,13 +70,13 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),400px));gap:20px}
 .project{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;font-family:var(--heading);transition:transform .25s,box-shadow .25s}
 .project:hover,.project:focus-visible{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(60,50,30,.45)}
-.project-cover{display:flex;flex-direction:column;gap:24px;min-height:160px;padding:16px;border-radius:4px;background:var(--sage-deep)}
+.project-cover{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:160px;padding:16px;border-radius:4px;background:var(--sage-deep)}
 .project-cover small{font-size:.75rem;line-height:16px;font-weight:500;text-transform:uppercase}
-.project-cover strong{font-size:1.375rem;font-weight:500;line-height:30px}
+.project-cover strong{font-size:1.5rem;font-weight:500;line-height:32px}
 .project-meta{color:var(--muted);font-size:.875rem;line-height:20px}
-.project h3{font-size:1.375rem;line-height:30px;letter-spacing:0}
-.project p{margin:0;color:var(--ink);font-size:1rem;line-height:24px;flex:1}
-.project-open{border-top:1px dashed var(--line);text-align:right;font-weight:500;line-height:24px}
+.project h3{font-size:1.5rem;line-height:32px;font-weight:500;letter-spacing:0}
+.project p{margin:0;color:var(--ink);font-size:1.125rem;line-height:28px;flex:1}
+.project-open{padding-top:8px;border-top:1px dashed var(--line);text-align:right;font-size:.875rem;font-weight:500;line-height:20px}
 
 /* Sobre mí */
 #sobre-mi{padding-bottom:0}
@@ -206,12 +206,13 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 .case-flow span{padding:6px 14px;border-radius:999px;background:var(--note);border:1px solid var(--line)}
 .case-flow li:last-child span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .case-points{margin:8px 0 0;padding-left:1.2em}
-.case-points li{padding:3px 0}
+.case-points li{padding:3px 0;border-top:0}
+.case-list li>p{margin:0}
+.case-list li>.case-points+p{margin-top:8px}
 .case-steps{list-style:none;counter-reset:step;margin:0 0 28px;padding:0;max-width:40em}
 .case-steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:baseline;padding:8px 0;border-top:1px dashed #BDB6A8}
 .case-steps li:first-child{border-top:0}
 .case-steps li::before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sage-deep);font:500 .9rem var(--heading)}
-.case-steps li:last-child::before{content:"→";background:transparent;border:1.5px solid var(--line)}
 .case-text>.case-gallery,.tagged-body .case-gallery{margin:28px 0 8px}
 .tagged-body{grid-column:2}
 .tagged-body p{margin:0 0 10px}
@@ -295,3 +296,35 @@ h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 @media(max-width:1100px){.case-list .tagged.has-figure{grid-template-columns:36px minmax(0,1fr)}.tagged.has-figure>.case-figure{grid-column:2;grid-row:auto;margin-top:12px}}
 @media(max-width:900px){.case-head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.case-block{grid-template-columns:minmax(0,1fr)}.case{padding-top:100px}.case-compare{padding:24px}}
+
+/* Galería en acordeón (sección Solución). El panel activo se expande; transición solo de tamaño. */
+.accordion{--h:460px;display:flex;gap:10px;height:var(--h);margin:28px 0 0;padding:0;list-style:none;container-type:inline-size}
+.accordion-panel{position:relative;flex:1 1 0;min-width:0;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);transition:flex-grow .6s cubic-bezier(.22,1,.36,1)}
+.accordion-button{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:inherit;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.accordion-button:focus-visible{outline-offset:-3px;border-radius:12px}
+.accordion-media{position:absolute;top:0;bottom:0;left:50%;width:calc(var(--expand) * 100cqi);transform:translateX(-50%)}
+.accordion-media .ph{height:100%;aspect-ratio:auto;padding:0}
+.accordion-media .ph img{object-position:top center}
+.accordion-panel:not(.on) .ph::before{opacity:0}
+.accordion-panel::after{content:"";position:absolute;inset:0;background:rgba(243,239,233,.45);pointer-events:none;transition:opacity .4s}
+.accordion-panel.on::after{opacity:0}
+.accordion-tag{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 .85rem var(--heading);z-index:1}
+.accordion-panel.on .accordion-tag{left:16px;transform:none}
+.accordion-label{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);padding:8px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font:500 .95rem var(--heading);opacity:0;transition:opacity .3s;z-index:1}
+.accordion-panel.on .accordion-label{opacity:1;transition-delay:.25s}
+@media(max-width:700px){
+  .accordion{--h:680px;flex-direction:column;gap:8px}
+  .accordion-tag{min-width:24px;height:24px;font-size:.78rem}
+  .accordion-media{top:50%;bottom:auto;left:0;width:100%;height:calc(var(--expand) * var(--h));transform:translateY(-50%)}
+  .accordion-tag{top:50%;left:12px;transform:translateY(-50%)}
+  .accordion-panel.on .accordion-tag{top:12px;left:12px;transform:none}
+}
+
+/* Figura con epígrafe debajo (fuera del marco de color), como en la landing de Che Róga Porã. */
+.case-figure-wrap{width:100%}
+.case-figure-wrap .case-figure{padding:16px;border-radius:0;box-shadow:none}
+.case-caption{margin:16px 0 0;color:var(--muted);font-size:1rem;line-height:24px}
+.case-summary-figure{margin:0 0 32px}
+.case-questions+.case-figures{margin-top:12px}
+/* Decisiones de diseño: el título va en su propia línea. */
+.case-decisions .case-list li>span>strong{display:block;font-weight:600}
