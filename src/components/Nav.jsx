@@ -78,9 +78,18 @@ export default function Nav({ active = null, showDots = false }) {
   const { nav } = useLang().t
   const on = (id) => (active === id ? 'on' : undefined)
 
+  // Al bajar, la barra superior muestra una franja de fondo para que el contenido no se lea detrás.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <>
-      <div className="top">
+      <div className={scrolled ? 'top scrolled' : 'top'}>
         <Link className="name" to="/home">
           {site.name}
         </Link>

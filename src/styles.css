@@ -14,8 +14,9 @@ section{scroll-margin-top:0;padding:120px 0 80px}h1,h2,h3{font-family:var(--head
 h2{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:16px}
 
 /* Navegación */
-.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;z-index:10;pointer-events:none}
+.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;z-index:10;pointer-events:none;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s}
 .top>*{pointer-events:auto}
+.top.scrolled{background:rgba(243,239,233,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:var(--line);pointer-events:auto}
 .name{font-weight:600;font-size:1.2rem;text-decoration:none}
 .pill{display:flex;gap:2px;margin-left:auto;padding:5px;background:rgba(246,244,239,.86);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px}
 .pill a{min-width:9rem;padding:9px 16px;border-radius:999px;text-align:center;text-decoration:none;font:500 .98rem var(--heading)}
